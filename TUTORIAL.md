@@ -5,18 +5,45 @@ Tutorial lengkap untuk membuat REST API CRUD dari awal menggunakan Django REST F
 ## Prasyarat
 
 - Python 3.8 atau lebih tinggi terinstal
-- uv package manager terinstal
+- uv package manager terinstal ([Install uv](https://docs.astral.sh/uv/getting-started/installation/))
 - Text editor atau IDE
 
 ## Langkah 1: Setup Environment
 
-### 1.1 Buat Virtual Environment
+### 1.1 Install uv (jika belum)
 
-```bash
-python -m venv .venv
+**Windows (PowerShell):**
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-### 1.2 Aktifkan Virtual Environment
+**Linux/Mac:**
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**Atau dengan pip:**
+```bash
+pip install uv
+```
+
+### 1.2 Buat Virtual Environment dengan uv
+
+```bash
+uv venv
+```
+
+Perintah ini akan membuat folder `.venv` secara otomatis.
+
+**Output:**
+```
+Using Python 3.13.12
+Creating virtualenv at: .venv
+Activate with: source .venv/bin/activate (Linux/Mac)
+Activate with: .venv\Scripts\activate (Windows)
+```
+
+### 1.3 Aktifkan Virtual Environment
 
 **Windows (PowerShell):**
 ```powershell
@@ -33,10 +60,27 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-### 1.3 Install Dependencies
+### 1.4 Install Dependencies dengan uv pip
 
 ```bash
 uv pip install django djangorestframework
+```
+
+**Keuntungan uv pip:**
+- 10-100x lebih cepat dari pip biasa
+- Dependency resolution lebih baik
+- Kompatibel dengan pip (syntax sama)
+
+**Output:**
+```
+Resolved 5 packages in 438ms
+Prepared 3 packages in 5.06s
+Installed 5 packages in 3.93s
+ + asgiref==3.11.1
+ + django==6.0.3
+ + djangorestframework==3.17.1
+ + sqlparse==0.5.5
+ + tzdata==2026.1
 ```
 
 ## Langkah 2: Buat Django Project
@@ -488,8 +532,18 @@ delete {
 
 ## Tips & Troubleshooting
 
+### Error: "uv: command not found"
+**Solusi:** Install uv terlebih dahulu
+```bash
+# Windows PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# Linux/Mac
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
 ### Error: "No module named 'rest_framework'"
-**Solusi:** Pastikan sudah install djangorestframework
+**Solusi:** Pastikan sudah install djangorestframework dengan uv pip
 ```bash
 uv pip install djangorestframework
 ```
@@ -509,6 +563,37 @@ python manage.py runserver 8080
 
 ### CSRF Token Error
 **Solusi:** Untuk testing, bisa disable CSRF atau gunakan Django REST Framework browsable API di browser
+
+### Virtual environment tidak aktif
+**Solusi:** Pastikan sudah aktivasi venv
+```bash
+# Windows
+.venv\Scripts\Activate.ps1
+
+# Linux/Mac
+source .venv/bin/activate
+```
+
+### Ingin install package tambahan
+**Gunakan uv pip:**
+```bash
+uv pip install package-name
+```
+
+### Ingin lihat package yang terinstall
+```bash
+uv pip list
+```
+
+### Ingin freeze requirements
+```bash
+uv pip freeze > requirements.txt
+```
+
+### Ingin install dari requirements.txt
+```bash
+uv pip install -r requirements.txt
+```
 
 ## Pengembangan Selanjutnya
 
