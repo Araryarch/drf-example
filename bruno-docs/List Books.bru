@@ -1,0 +1,17 @@
+meta {
+  name: List Books
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8000/api/books/
+  body: none
+  auth: none
+}
+
+docs {
+  Get all books from the database.
+  
+  Returns a list of all books with their details.
+}

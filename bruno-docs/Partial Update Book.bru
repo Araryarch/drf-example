@@ -1,0 +1,24 @@
+meta {
+  name: Partial Update Book
+  type: http
+  seq: 5
+}
+
+patch {
+  url: http://localhost:8000/api/books/1/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "pages": 200
+  }
+}
+
+docs {
+  Partially update a book.
+  
+  Replace '1' in the URL with the actual book ID.
+  Only provide the fields you want to update.
+}

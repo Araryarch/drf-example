@@ -1,0 +1,32 @@
+meta {
+  name: Create Book
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8000/api/books/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "isbn": "9780743273565",
+    "published_date": "1925-04-10",
+    "pages": 180
+  }
+}
+
+docs {
+  Create a new book.
+  
+  Required fields:
+  - title: string (max 200 chars)
+  - author: string (max 100 chars)
+  - isbn: string (13 chars, must be unique)
+  - published_date: date (YYYY-MM-DD format)
+  - pages: integer
+}

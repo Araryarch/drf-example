@@ -1,0 +1,28 @@
+meta {
+  name: Update Book
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/books/1/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "The Great Gatsby - Updated",
+    "author": "F. Scott Fitzgerald",
+    "isbn": "9780743273565",
+    "published_date": "1925-04-10",
+    "pages": 180
+  }
+}
+
+docs {
+  Update an existing book (full update).
+  
+  Replace '1' in the URL with the actual book ID.
+  All fields must be provided.
+}
